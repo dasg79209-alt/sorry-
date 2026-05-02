@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cheer Up Priyanka!</title>
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <style>
+        body, html {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            background: #000;
+            color: white;
+            font-family: 'Poppins', sans-serif;
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+        }
+
+        /* Animated Gradient Background */
+        .bg-gradient {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(45deg, #121212, #1a1a2e, #16213e, #0f3460);
+            background-size: 400% 400%;
+            z-index: -1;
+            animation: gradientBG 15s ease infinite;
+        }
+
+        @keyframes gradientBG {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        section {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 20px;
+        }
+
+        .name-reveal {
+            font-size: 4rem;
+            background: linear-gradient(to right, #00d2ff, #3a7bd5);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-weight: bold;
+        }
+
+        .message-text {
+            font-size: 1.8rem;
+            max-width: 700px;
+            color: #e0e0e0;
+            line-height: 1.6;
+            text-shadow: 0 5px 15px rgba(0,0,0,0.5);
+        }
+
+        .highlight {
+            color: #ff4d6d;
+            font-weight: bold;
+        }
+
+        .scroll-hint {
+            position: absolute;
+            bottom: 30px;
+            font-size: 0.9rem;
+            color: #888;
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% {transform: translateY(0);}
+            40% {transform: translateY(-10px);}
+            60% {transform: translateY(-5px);}
+        }
+
+        /* Final Surprise Button */
+        .btn-smile {
+            background: #00ff88;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 50px;
+            color: #000;
+            font-weight: bold;
+            font-size: 1.2rem;
+            cursor: pointer;
+            box-shadow: 0 0 20px #00ff88;
+            transition: 0.3s;
+        }
+
+        .btn-smile:hover {
+            transform: scale(1.1);
+            box-shadow: 0 0 30px #00ff88;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="bg-gradient"></div>
+
+    <section>
+        <h1 class="name-reveal" data-aos="zoom-in" data-aos-duration="2000">Hey Priyanka...</h1>
+        <p class="scroll-hint">Scroll down slowly, I have something for you ✨</p>
+    </section>
+
+    <section>
+        <p class="message-text" data-aos="fade-up" data-aos-duration="1500">
+            I don't know what's bothering you today, <br> but I can feel that <span class="highlight">you're not okay.</span>
+        </p>
+    </section>
+
+    <section>
+        <p class="message-text" data-aos="fade-left" data-aos-duration="1500">
+            It's okay to feel low sometimes. <br> It's okay to take your time and stay silent.
+        </p>
+    </section>
+
+    <section>
+        <p class="message-text" data-aos="fade-right" data-aos-duration="1500">
+            But I want you to remember one thing... <br> <span class="highlight">I am always here for you.</span>
+        </p>
+    </section>
+
+    <section>
+        <p class="message-text" data-aos="flip-up" data-aos-duration="1500">
+            I want to be the one who cares for you <br> when you don't even want to care for yourself.
+        </p>
+    </section>
+
+    <section>
+        <p class="message-text" data-aos="zoom-in-up" data-aos-duration="1500">
+            You are my <span class="highlight">best friend forever.</span> <br> Whether we talk or stay silent, my support for you will never change.
+        </p>
+    </section>
+
+    <section>
+        <h2 data-aos="fade-down" data-aos-duration="1000">Can you do one thing for me?</h2>
+        <div data-aos="zoom-in" data-aos-delay="500">
+            <button class="btn-smile" onclick="spreadJoy()">Just Smile Once! 😊</button>
+        </div>
+        <p id="final-msg" style="margin-top: 20px; display: none; color: #00ff88; font-size: 1.5rem;">
+            That's it! Your smile is all I need. <br> Rest well, Priyanka. I'm just a call away.
+        </p>
+    </section>
+
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.5.1/dist/confetti.browser.min.js"></script>
+    <script>
+        AOS.init();
+
+        function spreadJoy() {
+            document.getElementById('final-msg').style.display = 'block';
+            
+            // Confetti effect
+            var end = Date.now() + (3 * 1000);
+            var colors = ['#ff4d6d', '#00ff88', '#00d2ff'];
+
+            (function frame() {
+                confetti({
+                    particleCount: 2,
+                    angle: 60,
+                    spread: 55,
+                    origin: { x: 0 },
+                    colors: colors
+                });
+                confetti({
+                    particleCount: 2,
+                    angle: 120,
+                    spread: 55,
+                    origin: { x: 1 },
+                    colors: colors
+                });
+
+                if (Date.now() < end) {
+                    requestAnimationFrame(frame);
+                }
+            }());
+        }
+    </script>
+</body>
+</html>
